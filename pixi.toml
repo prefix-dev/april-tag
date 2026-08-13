@@ -1,0 +1,18 @@
+[workspace]
+authors = ["Ruben Arts <ruben.arts@pm.me>"]
+channels = ["https://prefix.dev/robostack-jazzy", "https://prefix.dev/isaac-forge"]
+name = "april-tag"
+platforms = [{ name = "jetson", platform = "linux-aarch64", cuda = "13.2", glibc = "2.39", linux = "6.8.12", __archspec = "1=neoverse_n1" }]
+version = "0.1.0"
+
+[tasks]
+apriltag = "ros2 launch isaac_ros_examples isaac_ros_examples.launch.py launch_fragments:=apriltag interface_specs_file:=quickstart_interface_specs.json"
+play = "ros2 bag play -l quickstart.bag --remap image:=image_rect camera_info:=camera_info_rect"
+_download_assets = { cmd = "curl --fail --location https://api.ngc.nvidia.com/v2/resources/nvidia/isaac/isaac_ros_assets/versions/isaac_ros_apriltag/files/quickstart.tar.gz --output quickstart.tar.gz", outputs = ["quickstart.tar.gz"]}
+setup = { cmd = "tar -xvf quickstart.tar.gz", inputs = ["quickstart.tar.gz"], depends-on = ["_download_assets"]}
+
+[dependencies]
+ros-jazzy-isaac-ros-apriltag = ">=4.5.0,<5"
+ros-jazzy-isaac-ros-examples = ">=4.5.0,<5"
+ros-jazzy-ros-base = ">=0.11.0,<0.12"
+ros-jazzy-rviz2 = ">=14.1.20,<15"
